@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FuentesIA — Inteligencia Artificial &amp; Automatización de Procesos</title>
+<meta name="description" content="FuentesIA diseña e implementa agentes de IA y automatizaciones con Make/n8n para que tu empresa deje de perder tiempo en tareas repetitivas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0A;
+    --bg-alt:#0D0F0D;
+    --surface:#131513;
+    --surface-2:#161916;
+    --border:#232823;
+    --border-soft:#1A1D1A;
+    --accent:#39FF8A;
+    --accent-dim:#1F5C3A;
+    --accent-glow:rgba(57,255,138,0.18);
+    --text:#EDEDEB;
+    --text-muted:#9CA39C;
+    --text-faint:#5C625C;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  ::selection{background:var(--accent);color:#000;}
+
+  /* subtle grid texture used across dark sections */
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(57,255,138,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,255,138,0.045) 1px, transparent 1px);
+    background-size:34px 34px;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ---------------- NAV ---------------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,10,10,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  nav{
+    max-width:1180px; margin:0 auto; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--accent);}
+  .nav-links{
+    display:flex; gap:34px; align-items:center;
+    font-size:14px; color:var(--text-muted);
+  }
+  .nav-links a{transition:color .2s ease;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.5px;
+    color:var(--bg) !important;
+    background:var(--accent);
+    padding:10px 18px;
+    border-radius:3px;
+    font-weight:600;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 6px 22px var(--accent-glow);}
+  .nav-toggle{display:none;}
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    padding:168px 0 90px;
+    position:relative;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 700px 420px at 78% 8%, var(--accent-glow), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex; align-items:center; gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .eyebrow span{min-width:0;}
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+    animation:pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(34px, 4.6vw, 54px);
+    line-height:1.08;
+    letter-spacing:-0.5px;
+    margin-bottom:22px;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .hero-lead{
+    font-size:16.5px;
+    color:var(--text-muted);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.4px;
+    padding:14px 24px;
+    border-radius:3px;
+    font-weight:600;
+    display:inline-flex; align-items:center; gap:9px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#050605;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px var(--accent-glow);}
+  .btn-ghost{
+    border-color:var(--border);
+    color:var(--text);
+    background:transparent;
+  }
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .hero-stats{
+    display:flex; gap:34px;
+    padding-top:28px;
+    border-top:1px solid var(--border-soft);
+  }
+  .stat b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:24px;
+    color:var(--accent);
+  }
+  .stat span{
+    font-size:11.5px;
+    color:var(--text-faint);
+    letter-spacing:0.4px;
+  }
+
+  /* ---- signature flow diagram ---- */
+  .flow-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:26px 22px 30px;
+    position:relative;
+  }
+  .flow-card .flow-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:2px;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .flow-svg{width:100%; height:auto; display:block;}
+  .flow-node-box{
+    fill:var(--surface-2);
+    stroke:var(--border);
+    stroke-width:1;
+  }
+  .flow-node-box.active{
+    stroke:var(--accent);
+  }
+  .flow-node-label{
+    font-family:var(--font-mono);
+    font-size:9.5px;
+    fill:var(--text-muted);
+    letter-spacing:0.3px;
+  }
+  .flow-node-title{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:11.5px;
+    fill:var(--text);
+  }
+  .flow-path{
+    fill:none;
+    stroke:var(--border);
+    stroke-width:1.4;
+  }
+  .flow-dot{
+    fill:var(--accent);
+    filter:drop-shadow(0 0 4px var(--accent));
+  }
+
+  /* ---------------- SECTION HEADERS ---------------- */
+  .sec-head{
+    max-width:600px;
+    margin-bottom:48px;
+  }
+  .kicker{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:12px;
+  }
+  h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(26px, 3.2vw, 36px);
+    letter-spacing:-0.3px;
+  }
+  h2 em{font-style:normal; color:var(--accent);}
+  .sec-desc{
+    color:var(--text-muted);
+    font-size:15px;
+    margin-top:14px;
+    max-width:520px;
+  }
+
+  /* ---------------- ABOUT ---------------- */
+  .about{padding:110px 0; border-top:1px solid var(--border-soft);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-text p{
+    color:var(--text-muted);
+    font-size:15px;
+    margin-bottom:18px;
+  }
+  .about-text strong{color:var(--text); font-weight:600;}
+  .mv-grid{display:grid; gap:16px;}
+  .mv-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:2px solid var(--accent);
+    border-radius:4px;
+    padding:20px 22px;
+  }
+  .mv-card .mv-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:2px;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .mv-card p{font-size:13.5px; color:var(--text-muted); line-height:1.65;}
+  .values-row{display:flex; flex-wrap:wrap; gap:9px; margin-top:6px;}
+  .value-pill{
+    border:1px solid var(--border);
+    color:var(--text-muted);
+    font-family:var(--font-mono);
+    font-size:11px;
+    padding:7px 13px;
+    border-radius:20px;
+  }
+
+  /* ---------------- SERVICES ---------------- */
+  .services{padding:110px 0; border-top:1px solid var(--border-soft);}
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--border-soft);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .service-cell{
+    background:var(--bg);
+    padding:32px 26px;
+    transition:background .2s ease;
+  }
+  .service-cell:hover{background:var(--surface);}
+  .service-cell .s-icon{
+    width:36px; height:36px;
+    margin-bottom:20px;
+  }
+  .service-cell h3{
+    font-family:var(--font-display);
+    font-size:16.5px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .service-cell p{
+    font-size:13px;
+    color:var(--text-muted);
+    line-height:1.65;
+  }
+
+  /* ---------------- METHOD ---------------- */
+  .method{padding:110px 0; border-top:1px solid var(--border-soft);}
+  .method-track{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+  }
+  .method-track::before{
+    content:'';
+    position:absolute;
+    top:19px; left:0; right:0; height:1px;
+    background:var(--border);
+  }
+  .method-step{position:relative; padding:0 20px 0 0;}
+  .method-step .m-num{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--bg);
+    border:1px solid var(--accent);
+    color:var(--accent);
+    font-family:var(--font-mono);
+    font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative; z-index:1;
+    margin-bottom:20px;
+  }
+  .method-step h4{
+    font-family:var(--font-display);
+    font-size:15.5px;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .method-step p{font-size:13px; color:var(--text-muted); line-height:1.6;}
+
+  /* ---------------- DIFFERENTIATORS ---------------- */
+  .diff{padding:110px 0; border-top:1px solid var(--border-soft);}
+  .diff-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:2px;
+    background:var(--border-soft);
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .diff-cell{
+    background:var(--bg);
+    padding:28px 26px;
+    display:flex; gap:16px;
+  }
+  .diff-check{
+    width:26px; height:26px; min-width:26px;
+    border-radius:50%;
+    background:var(--accent-dim);
+    color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700;
+    margin-top:2px;
+  }
+  .diff-cell h4{font-family:var(--font-display); font-size:15px; margin-bottom:6px;}
+  .diff-cell p{font-size:12.5px; color:var(--text-muted); line-height:1.6;}
+
+  /* ---------------- CTA / CONTACT ---------------- */
+  .cta{
+    padding:120px 0;
+    border-top:1px solid var(--border-soft);
+    position:relative;
+  }
+  .cta::before{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 600px 360px at 20% 30%, var(--accent-glow), transparent 65%);
+    pointer-events:none;
+  }
+  .cta-inner{position:relative; z-index:1; text-align:center; max-width:640px; margin:0 auto;}
+  .cta h2{margin-bottom:16px;}
+  .cta .sec-desc{margin:0 auto 40px; text-align:center;}
+  .cta-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:56px;}
+  .contact-info{
+    display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-muted);
+    border-top:1px solid var(--border-soft);
+    padding-top:32px;
+  }
+  .contact-info b{color:var(--accent); display:block; font-size:10.5px; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;}
+  .contact-info a:hover{color:var(--text);}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{
+    padding:30px 0;
+    border-top:1px solid var(--border-soft);
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:0.5px;
+  }
+
+  /* whatsapp floating button */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:90;
+    width:56px; height:56px; border-radius:50%;
+    background:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 26px var(--accent-glow);
+    transition:transform .2s ease;
+  }
+  .wa-float:hover{transform:scale(1.07);}
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .hero-grid{grid-template-columns:1fr; gap:56px;}
+    .hero{padding-top:130px;}
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .method-track{grid-template-columns:repeat(2,1fr); row-gap:36px;}
+    .method-track::before{display:none;}
+    .diff-grid{grid-template-columns:1fr;}
+    .contact-info{gap:26px;}
+    footer{flex-direction:column; gap:8px; text-align:center;}
+  }
+  @media (max-width:560px){
+    .service-grid{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap; row-gap:18px;}
+    .hero-ctas{flex-direction:column; align-items:stretch;}
+    .btn{justify-content:center;}
+    .nav-cta{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">FUENTES<span>IA</span></div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodologia">Metodología</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/573218391477?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20de%20automatizaci%C3%B3n" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero grid-bg">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span>Inteligencia Artificial &amp; Automatización de Procesos</span></div>
+      <h1>Menos tareas repetitivas.<br>Más decisiones que <em>importan</em>.</h1>
+      <p class="hero-lead">
+        FuentesIA diseña agentes de IA y automatiza los procesos internos de tu empresa con
+        Make y n8n, conectando tus herramientas para que trabajen solas — sin perder la visión
+        administrativa detrás de cada flujo.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/573218391477?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener">Agenda un diagnóstico gratis →</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>6</b><span>Líneas de servicio</span></div>
+        <div class="stat"><b>24/7</b><span>Agentes en operación</span></div>
+        <div class="stat"><b>Make · n8n</b><span>Plataformas de automatización</span></div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-label">// flujo típico de automatización</div>
+      <svg class="flow-svg" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de flujo: WhatsApp o redes sociales conectan a un agente de IA, que pasa por Make o n8n y llega al negocio del cliente">
+        <!-- paths -->
+        <path id="p1" class="flow-path" d="M 95 60 C 160 60, 150 150, 215 150" />
+        <path id="p2" class="flow-path" d="M 245 150 C 300 150, 290 60, 365 60" />
+        <path id="p3" class="flow-path" d="M 245 150 C 300 150, 290 240, 365 240" />
+
+        <!-- node 1: entrada -->
+        <rect class="flow-node-box active" x="15" y="35" width="80" height="50" rx="6"/>
+        <text class="flow-node-label" x="27" y="53">ENTRADA</text>
+        <text class="flow-node-title" x="27" y="70">WhatsApp</text>
+
+        <!-- node 2: agente IA -->
+        <rect class="flow-node-box active" x="180" y="125" width="90" height="50" rx="6"/>
+        <text class="flow-node-label" x="192" y="143">PROCESA</text>
+        <text class="flow-node-title" x="192" y="160">Agente IA</text>
+
+        <!-- node 3: automatizacion -->
+        <rect class="flow-node-box" x="365" y="35" width="80" height="50" rx="6"/>
+        <text class="flow-node-label" x="377" y="53">EJECUTA</text>
+        <text class="flow-node-title" x="377" y="70">Make / n8n</text>
+
+        <!-- node 4: resultado -->
+        <rect class="flow-node-box" x="365" y="215" width="80" height="50" rx="6"/>
+        <text class="flow-node-label" x="377" y="233">RESULTADO</text>
+        <text class="flow-node-title" x="377" y="250">Tu negocio</text>
+
+        <!-- animated dots -->
+        <circle class="flow-dot" r="3.4">
+          <animateMotion dur="3.2s" repeatCount="indefinite" begin="0s">
+            <mpath href="#p1"/>
+          </animateMotion>
+        </circle>
+        <circle class="flow-dot" r="3.4">
+          <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.9s">
+            <mpath href="#p2"/>
+          </animateMotion>
+        </circle>
+        <circle class="flow-dot" r="3.4">
+          <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.8s">
+            <mpath href="#p3"/>
+          </animateMotion>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div>
+      <div class="kicker">Nuestra identidad</div>
+      <h2>Quiénes <em>somos</em></h2>
+    </div>
+    <div class="about-text">
+      <p>
+        <strong>FuentesIA</strong> es una firma especializada en inteligencia artificial y
+        automatización de procesos para empresas. Nace de la unión entre la ingeniería aplicada
+        a IA y la visión administrativa de negocio: no solo construimos automatizaciones
+        técnicamente sólidas, las diseñamos para que generen resultados financieros y operativos reales.
+      </p>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-label">Misión</div>
+          <p>Impulsar la eficiencia operativa de empresas colombianas y latinoamericanas mediante IA y automatización de procesos internos, integrando tecnología, datos y estrategia de negocio para generar resultados medibles en tiempo, costos y calidad.</p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-label">Visión</div>
+          <p>Ser reconocidos hacia 2030 como la firma líder en automatización inteligente de procesos empresariales en Colombia y la región.</p>
+        </div>
+      </div>
+      <div class="values-row">
+        <span class="value-pill">Innovación con propósito</span>
+        <span class="value-pill">Excelencia técnica</span>
+        <span class="value-pill">Integridad</span>
+        <span class="value-pill">Orientación a resultados</span>
+        <span class="value-pill">Aprendizaje continuo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Lo que hacemos</div>
+      <h2>Portafolio de <em>servicios</em></h2>
+      <p class="sec-desc">Seis líneas de trabajo que cubren desde el diagnóstico hasta la operación diaria de tus automatizaciones.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-cell">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#39FF8A" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        <h3>Diagnóstico y mapeo de procesos</h3>
+        <p>Auditoría de flujos de trabajo actuales, identificación de cuellos de botella y cálculo del retorno de inversión esperado.</p>
+      </div>
+      <div class="service-cell">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#39FF8A" stroke-width="1.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M6.5 10v4a3 3 0 0 0 3 3H14"/></svg>
+        <h3>Automatización con Make / n8n</h3>
+        <p>Flujos automatizados que conectan CRM, ERP, correo, hojas de cálculo y aplicaciones internas, eliminando tareas manuales.</p>
+      </div>
+      <div class="service-cell">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#39FF8A" stroke-width="1.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Agentes de IA para WhatsApp y redes</h3>
+        <p>Agentes conversacionales que atienden, califican leads y gestionan ventas 24/7 en WhatsApp Business, Instagram y Facebook.</p>
+      </div>
+      <div class="service-cell">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#39FF8A" stroke-width="1.4"><path d="M4 19h16M7 15v4M12 9v10M17 5v14"/></svg>
+        <h3>Dashboards e informes automatizados</h3>
+        <p>Tableros de indicadores financieros y operativos en tiempo real, con reportes periódicos generados automáticamente.</p>
+      </div>
+      <div class="service-cell">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#39FF8A" stroke-width="1.4"><path d="M3 12l6-9 6 9-6 9z"/><path d="M15 12l3-4.5L21 12l-3 4.5z"/></svg>
+        <h3>Consultoría en transformación digital</h3>
+        <p>Hoja de ruta de adopción de IA y automatización, alineada con los objetivos financieros y administrativos de tu empresa.</p>
+      </div>
+      <div class="service-cell">
+        <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#39FF8A" stroke-width="1.4"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>
+        <h3>Capacitación y acompañamiento</h3>
+        <p>Formación práctica para que tu equipo mantenga y escale las automatizaciones, con independencia tecnológica real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section class="method" id="metodologia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Cómo trabajamos</div>
+      <h2>Nuestra <em>metodología</em></h2>
+    </div>
+    <div class="method-track">
+      <div class="method-step">
+        <div class="m-num">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Levantamiento de procesos actuales y detección de oportunidades de automatización.</p>
+      </div>
+      <div class="method-step">
+        <div class="m-num">02</div>
+        <h4>Diseño</h4>
+        <p>Arquitectura del flujo automatizado e integración de herramientas con Make / n8n.</p>
+      </div>
+      <div class="method-step">
+        <div class="m-num">03</div>
+        <h4>Implementación</h4>
+        <p>Puesta en marcha, pruebas controladas y ajuste fino del agente o flujo.</p>
+      </div>
+      <div class="method-step">
+        <div class="m-num">04</div>
+        <h4>Optimización</h4>
+        <p>Monitoreo de resultados, mejora continua y escalamiento a nuevos procesos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIFFERENTIATORS ================= -->
+<section class="diff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Por qué elegirnos</div>
+      <h2>Nuestro <em>diferencial</em></h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-cell">
+        <div class="diff-check">✓</div>
+        <div><h4>Visión técnica + administrativa</h4><p>Diseñamos pensando en indicadores financieros y operativos, no solo en la parte técnica.</p></div>
+      </div>
+      <div class="diff-cell">
+        <div class="diff-check">✓</div>
+        <div><h4>Implementación rápida</h4><p>Plataformas low-code como Make y n8n para soluciones funcionando en semanas, no meses.</p></div>
+      </div>
+      <div class="diff-cell">
+        <div class="diff-check">✓</div>
+        <div><h4>Soluciones a la medida</h4><p>Cada flujo se diseña según el proceso real de tu empresa, sin plantillas genéricas.</p></div>
+      </div>
+      <div class="diff-cell">
+        <div class="diff-check">✓</div>
+        <div><h4>Acompañamiento continuo</h4><p>Capacitamos y damos soporte para la sostenibilidad de cada automatización en el tiempo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / CONTACT ================= -->
+<section class="cta grid-bg" id="contacto">
+  <div class="wrap cta-inner">
+    <div class="kicker" style="text-align:center;">Hablemos</div>
+    <h2>Automatiza tu <em>empresa hoy</em></h2>
+    <p class="sec-desc">Agenda una sesión de diagnóstico sin costo y descubre cuánto tiempo y dinero puede ahorrar tu empresa automatizando sus procesos con inteligencia artificial.</p>
+    <div class="cta-btns">
+      <a class="btn btn-primary" href="https://wa.me/573218391477?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+      <a class="btn btn-ghost" href="mailto:deividfuentes@hotmail.com">Enviar correo</a>
+    </div>
+    <div class="contact-info">
+      <div><b>Gerente</b>Deivi David Fuentes Doria</div>
+      <div><b>WhatsApp</b><a href="https://wa.me/573218391477">321 839 1477</a></div>
+      <div><b>Correo</b><a href="mailto:deividfuentes@hotmail.com">deividfuentes@hotmail.com</a></div>
+      <div><b>Ubicación</b>Montería, Córdoba, Colombia</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:8px;">
+    <span>FUENTESIA © 2026</span>
+    <span>Inteligencia Artificial &amp; Automatización de Procesos</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573218391477?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20de%20automatizaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#050605"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.92 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.24 8.24 0 0 1-1.26-4.37c0-4.55 3.7-8.25 8.26-8.25 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.71 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.15-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.24-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+</a>
+
+<script>
+  // subtle nav shadow on scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.borderBottomColor = window.scrollY > 20 ? 'rgba(57,255,138,0.15)' : 'var(--border-soft)';
+  });
+
+  // reveal-on-scroll for section headers and cards
+  const revealTargets = document.querySelectorAll('.sec-head, .service-cell, .method-step, .diff-cell, .mv-card');
+  revealTargets.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(14px)'; el.style.transition = 'opacity .6s ease, transform .6s ease'; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealTargets.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
